@@ -28,9 +28,9 @@ conda env create -f immunoprofilespatialenv.yml
 
 **Generate graph/subgraph datasets:** Run scripts/generate_subgraph_dataset.py to build full graphs and spatial neighborhood subgraphs for each split. Paths and dataset parameters are controlled via JSON files in configs/.
 
-**Train the model:** scripts/train_model.py trains a SPACE‑GM model on the generated subgraphs. Training parameters (batch size, learning rate, etc.) are defined in configs/train_params.json.
+**Train the model:** scripts/train_model.py trains a SPACE‑GM model on the generated subgraphs. Training parameters (batch size, learning rate, etc.) are defined in config files. Two configs are provided: `configs/train_params_example.json` (a minimal example using a binary demo label) and `configs/train_params_cox.json` (the configuration actually used for the paper's Cox survival model).
 
-**Evaluation:** Model outputs include per-neighborhood survival predictions that can be aggregated at the patient level. Example evaluation utilities are provided in scripts/utils_spatial.py.
+**Evaluation:** Model outputs include per-neighborhood survival predictions that can be aggregated at the patient level. Example evaluation utilities are provided in scripts/utils_spatial.py and `scripts/model_evaluation_fct.py` for Cox-specific evaluation, including aggregation of ROI-level predictions to the case/sample level; the checkpoint behind the reported C-index also provided (`model_save_39.pt`).
 
 **Analysis:** Subgraph manipulations described in the paper are implemented as transformations and can be found in additional_transforms.py. Visualization utilities can be found in utils_spatial.py.
 
@@ -43,6 +43,10 @@ The dataset used in this paper is derived from the publicly available
 [ImmunoProfile project](https://doi.org/10.7303/syn52596661) on Synapse 
 (syn52596661). It is **not** included in this repository, but can be freely 
 downloaded from Synapse after account registration.
+
+**Survival / event coding:** the event indicator for the Cox model is the
+`deceased` column in the shared metadata (`True` = death occurred = event,
+`False` = censored).
 
 ### Downloading the data
 
